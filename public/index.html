@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>KafkaJS Slack-like Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>KafkaJS Demo</h1>
+    <nav>
+      <button data-tab="admin" class="active">Admin</button>
+      <button data-tab="producer">Producer</button>
+      <button data-tab="consumer">Consumer</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ADMIN -->
+    <section id="admin" class="tab active">
+      <h2>Admin</h2>
+      <div class="card">
+        <h3>Cluster</h3>
+        <button id="btn-cluster">Describe cluster</button>
+        <pre id="cluster-out"></pre>
+      </div>
+
+      <div class="card">
+        <h3>Create topic</h3>
+        <input id="new-topic-name" placeholder="topic name e.g. general" />
+        <input id="new-topic-parts" type="number" value="3" min="1" max="20" />
+        <button id="btn-create-topic">Create</button>
+      </div>
+
+      <div class="card">
+        <h3>Topics</h3>
+        <button id="btn-refresh-topics">Refresh</button>
+        <table id="topics-table">
+          <thead><tr><th>Name</th><th>Partitions</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Consumer groups</h3>
+        <button id="btn-refresh-groups">Refresh</button>
+        <pre id="groups-out"></pre>
+      </div>
+    </section>
+
+    <!-- PRODUCER -->
+    <section id="producer" class="tab">
+      <h2>Producer</h2>
+      <div class="card">
+        <h3>Send message</h3>
+        <select id="prod-topic"></select>
+        <button id="btn-reload-topics">↻</button>
+        <br/>
+        <input id="prod-key" placeholder="key (optional, controls partition)" />
+        <input id="prod-value" placeholder="message" />
+        <button id="btn-send">Send</button>
+        <p class="hint">Same key → same partition. No key → round-robin.</p>
+      </div>
+
+      <div class="card">
+        <h3>Recently sent</h3>
+        <table id="sent-table">
+          <thead><tr><th>Time</th><th>Topic</th><th>Partition</th><th>Offset</th><th>Key</th><th>Value</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONSUMER -->
+    <section id="consumer" class="tab">
+      <h2>Consumer</h2>
+      <div class="card">
+        <h3>Start consumer</h3>
+        <input id="c-name" placeholder="consumer name e.g. c1" />
+        <input id="c-group" placeholder="groupId e.g. team-A" />
+        <select id="c-topic"></select>
+        <label><input id="c-fb" type="checkbox" checked /> fromBeginning</label>
+        <button id="btn-start-consumer">Start</button>
+        <p class="hint">Same groupId on same topic = load balanced. Different groupId = fan-out.</p>
+      </div>
+
+      <div class="card">
+        <h3>Active consumers (live stream)</h3>
+        <div id="consumers-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

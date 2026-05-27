@@ -1,0 +1,22 @@
+{
+  "name": "kafka-js-slack-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tiny Slack-like demo of KafkaJS: admin, producer, consumer groups, partitions",
+  "scripts": {
+    "start": "tsx watch src/server.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/static": "^7.0.4",
+    "fastify": "^4.28.1",
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3"
+  }
+}
